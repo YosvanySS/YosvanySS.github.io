@@ -46,9 +46,27 @@ const REFERENCES = [
     photo: "julien_tranchida.jpeg",
     position: { en: "Research Engineer", fr: "Ingénieur de recherche" },
     org: { en: "LM2C, CEA-Cadarache", fr: "LM2C, CEA-Cadarache" },
-    relation: { en: "Project collaborator", fr: "Collaborateur" },
+    relation: { en: "Project collaborator", fr: "Collaborateur de projet" },
     email: "",
     url: "https://scholar.google.com/citations?user=Vu_dHNgAAAAJ&hl=fr",
+  },
+  {
+    name: "Julien Denis",
+    photo: "julien_denis.jpeg",
+    position: { en: "Research Engineer", fr: "Ingénieur de recherche" },
+    org: { en: "PIIM, CNRS", fr: "PIIM, CNRS" },
+    relation: { en: "Project collaborator", fr: "Collaborateur de projet" },
+    email: "",
+    url: "https://orcid.org/0000-0002-1478-0269",
+  },
+  {
+    name: "Germán Rojas Lorenzo",
+    photo: "german_rojas.jpeg",
+    position: { en: "Full Professor", fr: "Professeur titulaire" },
+    org: { en: "InSTEC, University of Havana", fr: "InSTEC, Université de La Havane" },
+    relation: { en: "Master's thesis supervisor", fr: "Encadrant de mémoire de Master" },
+    email: "",
+    url: "https://scholar.google.com/citations?user=GXvn98YAAAAJ&hl=en&inst=12471285359224865129&oi=ao",
   },
 ];
 
@@ -72,6 +90,25 @@ const REFERENCES = [
         ${r.email ? `<a class="btn ghost" href="mailto:${r.email}">${icon("mail")}<en>Email</en><fr>E-mail</fr></a>` : ""}
       </div>
     </article>`).join("")}</div>`;
+
+  // ‹ › buttons: scroll one card at a time; hidden when everything fits
+  const row = box.querySelector(".ref-grid");
+  const nav = document.getElementById("ref-nav");
+  if (row && nav) {
+    const [prev, next] = nav.querySelectorAll("button");
+    const step = () => row.querySelector(".ref-card").getBoundingClientRect().width + 18;
+    prev.addEventListener("click", () => row.scrollBy({ left: -step() }));
+    next.addEventListener("click", () => row.scrollBy({ left: step() }));
+    const update = () => {
+      const more = row.scrollWidth > row.clientWidth + 2;
+      nav.classList.toggle("show", more);
+      prev.disabled = row.scrollLeft <= 2;
+      next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 2;
+    };
+    row.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
 
   box.querySelectorAll(".student-photo img").forEach((img) => {
     const fail = () => img.parentElement.classList.add("no-photo");

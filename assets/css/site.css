@@ -463,15 +463,41 @@ img { max-width: 100%; display: block; }
 /* ---------- References (Contact page) — same card family as the students ----------
    4 references → 4 cards in one row on wide screens, 2×2 on tablets, 1 per row on phones. */
 .section-intro { color: var(--muted); margin: -6px 0 16px; font-size: 14.5px; }
-.ref-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* One horizontal row: 4 cards visible on desktop (2 on tablets, 1 + a peek on phones);
+   more references → scroll sideways, with the ‹ › buttons or a trackpad swipe. */
+.ref-grid {
+  grid-template-columns: none; grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 3 * 18px) / 4);
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  padding: 4px 0 14px;                           /* room for the hover lift and the scrollbar */
+  scrollbar-width: thin; scrollbar-color: var(--gold) var(--bg-2);
+}
+.ref-grid::-webkit-scrollbar { height: 6px; }
+.ref-grid::-webkit-scrollbar-track { background: var(--bg-2); border-radius: 99px; }
+.ref-grid::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 99px; }
+.ref-grid > .ref-card { scroll-snap-align: start; }
 .ref-card h3 { margin: 14px 0 8px; }
 .ref-relation { margin-bottom: 12px; }
 .ref-position { color: var(--text) !important; font-weight: 600; font-size: 14px; margin: 0 0 4px !important; }
 .ref-card .student-meta { margin: 0 0 14px !important; }
 .ref-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: auto; }
 .ref-actions .btn { padding: 6px 12px; font-size: 11px; }
-@media (max-width: 1100px) { .ref-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .ref-grid { grid-template-columns: 1fr; } }
+@media (max-width: 1100px) { .ref-grid { grid-auto-columns: calc((100% - 18px) / 2); } }
+@media (max-width: 560px) { .ref-grid { grid-auto-columns: 85%; } }
+/* ‹ › buttons next to the "References" title, shown only when there is more to see */
+.ref-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ref-head .section-title { margin-bottom: 14px; }
+.ref-nav { display: none; gap: 8px; }
+.ref-nav.show { display: flex; }
+.ref-nav button {
+  width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  background: var(--glass); border: 1px solid var(--line); color: var(--text); transition: .2s;
+}
+.ref-nav button:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); }
+.ref-nav button:disabled { opacity: .35; cursor: default; }
+.ref-nav .svg-icon { width: 16px; height: 16px; }
+.ref-nav .next .svg-icon { transform: rotate(180deg); }
 /* Clickable reference cards: an invisible link covers the card,
    the Email button stays on top so it still works on its own */
 .ref-card { position: relative; }
@@ -489,3 +515,13 @@ img { max-width: 100%; display: block; }
 .ref-card .card-cover:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 /* portrait photos: keep the face in the circle */
 .student-photo img { object-position: center 25%; }
+
+/* ---------- Consistent vertical spacing ----------
+   tab bar → first content: 26px (the tab bar's own margin)
+   box → next section title: 34px
+   section title → its content: 14px
+   box → box (no title between): 22px */
+.tabbar + .section-title { margin-top: 0; }                 /* first title right after the tabs */
+.ref-head { margin-top: 34px; }                             /* "References" + its ‹ › buttons */
+.ref-head .section-title { margin: 0 0 14px; }
+.tabbar + .ref-head { margin-top: 0; }
