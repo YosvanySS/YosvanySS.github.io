@@ -459,3 +459,33 @@ img { max-width: 100%; display: block; }
   background: var(--gold-dim); border: 1px solid rgba(227,181,83,.3); border-radius: 99px; padding: 3px 10px;
 }
 .student-duration .svg-icon { width: 13px; height: 13px; }
+
+/* ---------- References (Contact page) — same card family as the students ----------
+   4 references → 4 cards in one row on wide screens, 2×2 on tablets, 1 per row on phones. */
+.section-intro { color: var(--muted); margin: -6px 0 16px; font-size: 14.5px; }
+.ref-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ref-card h3 { margin: 14px 0 8px; }
+.ref-relation { margin-bottom: 12px; }
+.ref-position { color: var(--text) !important; font-weight: 600; font-size: 14px; margin: 0 0 4px !important; }
+.ref-card .student-meta { margin: 0 0 14px !important; }
+.ref-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: auto; }
+.ref-actions .btn { padding: 6px 12px; font-size: 11px; }
+@media (max-width: 1100px) { .ref-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .ref-grid { grid-template-columns: 1fr; } }
+/* Clickable reference cards: an invisible link covers the card,
+   the Email button stays on top so it still works on its own */
+.ref-card { position: relative; }
+.ref-card .card-cover { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.ref-card .ref-actions { position: relative; z-index: 2; }
+.ref-card.is-link { cursor: pointer; }
+.ref-card.is-link:hover { border-color: var(--gold); }
+.ref-card.is-link:hover h3 { color: var(--gold); }
+.ref-card .card-arrow {
+  position: absolute; top: 14px; right: 14px; color: var(--muted); opacity: .6; transition: .2s;
+  transform: rotate(135deg);           /* arrow-left turned into a ↗ "opens a page" hint */
+}
+.ref-card .card-arrow .svg-icon { width: 16px; height: 16px; }
+.ref-card.is-link:hover .card-arrow { color: var(--gold); opacity: 1; }
+.ref-card .card-cover:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+/* portrait photos: keep the face in the circle */
+.student-photo img { object-position: center 25%; }

@@ -124,3 +124,11 @@ body { margin: 0; background: #2a2b31; font-family: var(--sans); color: var(--in
   .cv a { color: inherit; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* References: two per row, each block kept on one page */
+.cv-refs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10mm; }
+.cv-ref { display: flex; flex-direction: column; font-size: 8.8pt; line-height: 1.35; break-inside: avoid; }
+.cv-ref b { font-size: 9.4pt; }
+.cv-ref span { color: var(--muted); }
+.cv-ref .cv-ref-rel { color: var(--accent); font-style: italic; }
+.cv-ref a { color: var(--ink); }

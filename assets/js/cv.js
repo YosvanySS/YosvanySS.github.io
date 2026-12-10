@@ -41,6 +41,7 @@
     outreach: { en: "Science outreach", fr: "Médiation scientifique" },
     skills: { en: "Skills", fr: "Compétences" },
     languages: { en: "Languages", fr: "Langues" },
+    references: { en: "References", fr: "Références" },
     hours: { en: "h", fr: "h" },
     keyfacts: { en: "Key figures", fr: "Chiffres clés" },
     page: { en: "Page", fr: "Page" },
@@ -187,6 +188,23 @@
     return html;
   }
 
+  // References (from references.js), two per row
+  function references() {
+    if (typeof REFERENCES === "undefined" || !REFERENCES.length) return "";
+    // 3-page CV: one compact line per person
+    if (len === 3)
+      return `<ul class="cv-compact cv-ref-lines">${REFERENCES.map((r) =>
+        `<li><b>${r.name}</b>, ${t(r.position)}, ${t(r.org)} · <i>${t(r.relation)}</i>${r.email ? ` · <a href="mailto:${r.email}">${r.email}</a>` : ""}</li>`).join("")}</ul>`;
+    return `<div class="cv-refs">${REFERENCES.map((r) => `
+      <div class="cv-ref">
+        <b>${r.name}</b>
+        <span>${t(r.position)}</span>
+        <span>${t(r.org)}</span>
+        <span class="cv-ref-rel">${t(r.relation)}</span>
+        ${r.email ? `<a href="mailto:${r.email}">${r.email}</a>` : ""}
+      </div>`).join("")}</div>`;
+  }
+
   function skills() {
     if (len === 1) return `<p class="cv-p">${t(CV.skillsShort)}</p>`;
     return `<table class="cv-table cv-skills">${CV.skills.map((s) => `<tr><td><b>${t(s.label)}</b></td><td>${t(s.value)}</td></tr>`).join("")}</table>`;
@@ -207,6 +225,7 @@
     if (len > 1) parts.push(section(W.service, service()));
     parts.push(section(W.skills, skills()));
     parts.push(section(W.languages, `<p class="cv-p">${t(CV.languages)}</p>`));
+    if (len > 1) parts.push(section(W.references, references()));
     if (len === FULL) parts.push(`<p class="cv-p cv-kw"><b>${L() === "fr" ? "Mots-clés\u00a0:" : "Keywords:"}</b> ${t(CV.keywords)}</p>`);
 
     const doc = document.getElementById("cv");
@@ -224,7 +243,7 @@
     doc.querySelectorAll(".page-break").forEach((e) => e.remove());
     const top0 = doc.getBoundingClientRect().top + 13 * MM;
     // Walk the blocks that must not be split, pushing them to the next page like the printer does
-    const blocks = doc.querySelectorAll(".cv-head, .cv-sec h2, .cv-sec h3, .cv-entry, .cv-pubs li, .cv-compact li, .cv-p, .cv-facts, .cv-table tr");
+    const blocks = doc.querySelectorAll(".cv-head, .cv-sec h2, .cv-sec h3, .cv-entry, .cv-pubs li, .cv-compact li, .cv-p, .cv-facts, .cv-table tr, .cv-ref");
     let page = 1, pageEnd = PAGE_H, shift = 0;
     blocks.forEach((b) => {
       const r = b.getBoundingClientRect();
